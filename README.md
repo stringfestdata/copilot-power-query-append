@@ -75,7 +75,7 @@ Portland went from $600 to $700. Its $100 increase accounts for one third of the
 
 </details>
 
-For more practice, follow along with George Mount's LinkedIn Learning course, [Excel Copilot: Working with PivotTables](https://www.linkedin.com/learning/excel-copilot-working-with-pivottables).
+For more practice exploring data in Excel, follow along with George Mount's LinkedIn Learning course, [Excel with Copilot: AI-Driven Data Analysis](https://www.linkedin.com/learning/excel-with-copilot-ai-driven-data-analysis).
 
 ### Optional refresh check
 
