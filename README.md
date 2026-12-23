@@ -2,12 +2,12 @@
 
 [Download both workbooks, the sample skill and the M code](https://github.com/stringfestdata/copilot-power-query-append/archive/refs/heads/main.zip). Unzip the folder. Both workbooks start with just the source tables. All figures are fictional.
 
-| Open in Excel for the web | What you’ll build | Check your work |
+| Open in Excel for the web | What you'll build | Check your work |
 | --- | --- | --- |
 | [Start.xlsx](Start.xlsx) | A refreshable query called WeeklySales | Nine rows. West has $2,100 in sales for week one. |
 | [Stores.xlsx](Stores.xlsx) | A new StoreSales query with the store name on every row | Fifteen rows. The five stores account for all $2,100. |
 
-If you don’t have the skills in your Copilot menu, you can [run the example queries in Excel](#run-the-example-queries-in-excel).
+If you don't have the skills in your Copilot menu, you can [run the example queries in Excel](#run-the-example-queries-in-excel).
 
 ## 1. Build and test WeeklySales
 
@@ -15,11 +15,13 @@ In **Start.xlsx**, open Copilot, type **@** and select **get-data** from the men
 
 > @get-data Use Power Query to append the East, West and South Excel tables in this workbook. Match columns by heading and keep every row. Return Region, Week, Sales and AdSpend in that order. Name the query WeeklySales, load it to a new worksheet and check the row count against the three tables. I want to be able to refresh it next week.
 
-Check that the requested data source is the current workbook (**CurrentWorkbook**). Choose **Show preview**. West’s week one sales appear in column B of its source table. In the combined preview the $2,100 belongs under Sales in column C. Choose **Load data** and wait for the worksheet to populate.
+Check that the requested data source is the current workbook (**CurrentWorkbook**). Choose **Show preview**. West's week one sales appear in column B of its source table. In the combined preview the $2,100 belongs under Sales in column C. Choose **Load data** and wait for the worksheet to populate.
+
+![WeeklySales preview with nine rows. The fourth row shows West with $2,100 in Sales.](images/weekly-pq-preview.png)
 
 1. On the **East** worksheet, change **C2** from 1200 to 1250.
 2. Return to **WeeklySales** and choose **Data > Refresh All**.
-3. East’s week one sales should now be $1,250. You still have nine rows and West still shows $2,100 for week one.
+3. East's week one sales should now be $1,250. You still have nine rows and West still shows $2,100 for week one.
 
 ## 2. Save the instructions
 
@@ -35,11 +37,11 @@ I used this follow-up before saving.
 
 > Please revise append-data-pq before I save it. If I ask for a source column, add the name of each Excel table to its rows before appending. Let me name the column. Otherwise leave the columns alone.
 
-Review the new instructions and choose **Save skill**. If you’ve saved your own version, skip the sample installation below.
+Review the new instructions and choose **Save skill**. If you've saved your own version, skip the sample installation below.
 
 ## 3. Run the skill in Stores.xlsx
 
-Open **Stores.xlsx** in Excel for the web. If the skill doesn’t show up when you type **@**, open **… > Manage plugins > Custom skills**, choose **Refresh** and make sure the switch beside **append-data-pq** is on.
+Open **Stores.xlsx** in Excel for the web. If the skill doesn't show up when you type **@**, open **… > Manage plugins > Custom skills**, choose **Refresh** and make sure the switch beside **append-data-pq** is on.
 
 Select the saved skill in a new chat.
 
@@ -58,7 +60,24 @@ Check the preview, then choose **Load data**. Look for three rows per store. Fil
 | Medford | $250 |
 | **West** | **$2,100** |
 
-Weeks two and three should total $2,200 and $2,400. For a final refresh check, change **Bend!B2** from 350 to 375, then refresh **StoreSales**. The week one total increases to $2,125. Each workbook reads its own tables, so the regional workbook stays as it was.
+Weeks two and three should total $2,200 and $2,400. Clear the week filter before you continue.
+
+## 4. Which store accounted for a third of the increase?
+
+West's sales rose by $300 from week one to week three. Select a cell in the **StoreSales** table and choose **Insert > PivotTable**. Put **Store** in Rows, **Week** in Columns and **Sales** in Values. Make sure the PivotTable shows **Sum of Sales**. Compare the first and third weeks for each store.
+
+<details>
+<summary>Check your answer</summary>
+
+Portland went from $600 to $700. Its $100 increase accounts for one third of the $300 increase across the five stores. Each of the other four stores gained $50.
+
+</details>
+
+For more practice, follow along with George Mount's LinkedIn Learning course, [Excel Copilot: Working with PivotTables](https://www.linkedin.com/learning/excel-copilot-working-with-pivottables).
+
+### Optional refresh check
+
+Change **Bend!B2** from 350 to 375, then refresh **StoreSales**. Week one sales now total $2,125. If you built a PivotTable, refresh it after the query finishes. Each workbook reads its own tables, so the regional workbook stays as it was. To restore the example, change **Bend!B2** back to 350 and refresh again.
 
 ## Use the sample skill
 
@@ -67,7 +86,7 @@ If you prefer to start with a file, [review the sample instructions](append-data
 1. In Copilot in Excel, open **… > Manage plugins > Custom skills**.
 2. Create the skills folder if prompted, then follow the **skills folder** link to OneDrive.
 3. Copy the **append-data-pq** folder from the download into the skills folder. Keep **SKILL.md** directly inside it. If the name is taken, keep your existing skill and use a unique name in both the copied folder and its `name` field.
-4. Refresh the list, check the switch next to your skill and return to **Stores.xlsx**. [Microsoft’s guide to custom skills](https://support.microsoft.com/en-us/excel/copilot/copilot-in-excel-skills) covers setup and availability.
+4. Refresh the list, check the switch next to your skill and return to **Stores.xlsx**. [Microsoft's guide to custom skills](https://support.microsoft.com/en-us/excel/copilot/copilot-in-excel-skills) covers setup and availability.
 
 ## Run the example queries in Excel
 
