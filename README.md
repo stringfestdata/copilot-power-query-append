@@ -1,5 +1,7 @@
 # From a Power Query in Excel to a reusable Copilot skill
 
+Read the Stringfest Analytics walkthrough, [If I can refresh Power Query, why would I need a Copilot skill in Excel?](https://stringfestanalytics.com/if-i-can-refresh-power-query-why-would-i-need-a-copilot-skill-in-excel/).
+
 [Download both workbooks, the sample skill and the M code](https://github.com/stringfestdata/copilot-power-query-append/archive/refs/heads/main.zip). Unzip the folder. Both workbooks start with just the source tables. All figures are fictional.
 
 | Open in Excel for the web | What you'll build | Check your work |
