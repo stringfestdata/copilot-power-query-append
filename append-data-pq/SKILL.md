@@ -1,17 +1,21 @@
 ---
 name: append-data-pq
-description: Use when I ask to append named Excel tables with Power Query or revise the table list in an existing append query.
+description: Use when I want to append named Excel tables in the current workbook into one refreshable Power Query table on a new worksheet.
 ---
 
 # Append Excel tables with Power Query
 
-Ask which tables to use and what to call the query if I haven't specified them. Work only with the named tables in this workbook. Never include the output table as an input.
+Ask for the source table names and a name for the query if I have left them out. Use only the tables I name. If a query or output with the requested name already exists, ask how to proceed before changing it. Keep the source tables intact.
 
-Compare the column headings by name. Different positions are fine. If a heading is missing, spelled differently or extra, ask me what to do before combining the tables. Keep every source row, including repeated rows. Leave the source tables unchanged.
+## Build the query
 
-For a new query, use Excel.CurrentWorkbook() and put the table names in one editable list near the top of the query. Read the tables in that order and append their rows with Table.Combine. Use the first table's column order unless I specify another. Set column types appropriate to the data without rounding sales or losing leading zeros in IDs. Offer a refreshable Power Query table on a new sheet. If you can't create and load the query, give me the M expression and instructions for loading it in Excel. Say which steps I still need to take.
+1. Count the data rows in each source table. Exclude headers and total rows. Add the counts to get the expected number of rows.
+2. Compare the headings by name. A different column order is fine. If fields are missing or unexpected, ask how to handle them before combining the tables.
+3. Use Power Query and Excel.CurrentWorkbook() to read the named tables. Follow any workbook-specific instructions in my request. If I ask for the source table name, add it as a text column to each input within the query before appending. Use the column name I give you.
+4. Append with Table.Combine. Keep every data row, including repeated values. Follow the first table’s column order unless I specify an order. Preserve data types, decimal values and leading zeros in identifiers.
+5. Use the query name I supply. Offer a preview and load the query as a refreshable table on a new worksheet. If you can only provide M code, give me the code and instructions for loading it in Excel.
 
-For an existing query, show the smallest change to its current M code. If you can't see the code, ask me to paste it from Home > Advanced Editor in Power Query Editor. Preserve the query name, other steps and load destination. Do not create a second query or replace the loaded output with static values.
+## Check the result
 
-Count the source rows in each named table, excluding headers and total rows. Give me the expected total. If the result is loaded and accessible, compare its row count with that total and spot-check one value from each source by column name. Tell me which checks I still need to make. Never claim you verified a refresh you didn't run.
+Compare the row count with the expected total. Spot-check a value from each source by heading. If I requested a source column, check the labels against the original table names. Tell me which steps still need my attention. Only report loading, refreshing or checking when you have done so.
 

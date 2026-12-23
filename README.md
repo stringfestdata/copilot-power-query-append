@@ -1,63 +1,79 @@
-# Append Excel tables with Power Query and a Copilot skill
+# From a Power Query in Excel to a reusable Copilot skill
 
-East puts Sales in column C. West puts it in B. South puts it in A. Can I combine all three tables without moving a column? And what happens when North starts sending me sales too?
+[Download both workbooks, the sample skill and the M code](https://github.com/stringfestdata/copilot-power-query-append/archive/refs/heads/main.zip). Unzip the folder. Both workbooks start with just the source tables. All figures are fictional.
 
-[Download the Excel workbooks and skill (ZIP)](https://github.com/stringfestdata/copilot-power-query-append/archive/refs/heads/main.zip) and extract the folder. The sales data is fictional.
+| Open in Excel for the web | What you’ll build | Check your work |
+| --- | --- | --- |
+| [Start.xlsx](Start.xlsx) | A refreshable query called WeeklySales | Nine rows. West has $2,100 in sales for week one. |
+| [Stores.xlsx](Stores.xlsx) | A new StoreSales query with the store name on every row | Fifteen rows. The five stores account for all $2,100. |
 
-| To try this | Open this file |
-| --- | --- |
-| Refresh the report and add a region without Copilot | [Refresh.xlsx](Refresh.xlsx) |
-| Build a query from three Excel tables with Copilot | [Start.xlsx](Start.xlsx) |
-| See what the skill asks Copilot to do | [append-data-pq/SKILL.md](append-data-pq/SKILL.md) |
+If you don’t have the skills in your Copilot menu, you can [run the example queries in Excel](#run-the-example-queries-in-excel).
 
-## Refresh the report
+## 1. Build and test WeeklySales
 
-Open **Refresh.xlsx** in desktop Excel. **WeeklySales** contains a Power Query that appends the tables named East, West and South. The North table is already in the workbook for the next step.
+In **Start.xlsx**, open Copilot, type **@** and select **get-data** from the menu. For each prompt below, pick the skill first and enter the rest of the prompt after its name.
 
-1. Look at the gold **Sales** heading on each input sheet. Follow West’s week 1 sale of $2,100 from **West!B2** to **WeeklySales!C5**.
-2. Change **East!C2** from 1200 to 1250 and choose **Data > Refresh All**.
-3. Check **WeeklySales!C2** for 1250. You still have nine rows. How many of them belong to North?
+> @get-data Use Power Query to append the East, West and South Excel tables in this workbook. Match columns by heading and keep every row. Return Region, Week, Sales and AdSpend in that order. Name the query WeeklySales, load it to a new worksheet and check the row count against the three tables. I want to be able to refresh it next week.
 
-## Add North to the query
+Check that the requested data source is the current workbook (**CurrentWorkbook**). Choose **Show preview**. West’s week one sales appear in column B of its source table. In the combined preview the $2,100 belongs under Sales in column C. Choose **Load data** and wait for the worksheet to populate.
 
-In Excel for Windows, choose **Data > Queries & Connections** and double-click **WeeklySales**. In Power Query Editor, choose **Home > Advanced Editor**. Only the line listing the regions needs to change. Keep the comma after the closing brace.
+1. On the **East** worksheet, change **C2** from 1200 to 1250.
+2. Return to **WeeklySales** and choose **Data > Refresh All**.
+3. East’s week one sales should now be $1,250. You still have nine rows and West still shows $2,100 for week one.
 
-```diff
--    Regions = {"East", "West", "South"},
-+    Regions = {"East", "West", "South", "North"},
-```
+## 2. Save the instructions
 
-Choose **Done**, then **Home > Close & Load**. You should now have 12 rows, including $1,600 for North in week 1. Compare your code with [the original query](WeeklySales.pq) or [the four-region version](WithNorth.pq).
+Stay in the same Copilot chat in **Start.xlsx**. Select **@skill-builder**. If you already have a skill named append-data-pq, use a different name throughout the exercise.
 
-| Check | Data rows | Total sales |
-| --- | ---: | ---: |
-| Original workbook | 9 | $14,400 |
-| After correcting East | 9 | $14,450 |
-| After adding North with East’s correction still in place | 12 | $19,850 |
+> @skill-builder Turn the append we just did into a private skill called append-data-pq. Let me supply the table names and query name each time. Take the column headings and order from the first table. Keep the Power Query, loading and row count instructions. Leave out anything specific to regional sales.
 
-If you add North without making the correction, expect $19,800. To reset the exercise, open a fresh copy from the ZIP.
+Choose **Show details** beside **SKILL.md**. Check that the skill takes the table names and query name from your request. Look for any instruction that would prevent you from adding a column. In our next workbook, the only way to tell one store from another is by the table name.
 
-## Add the skill to Copilot in Excel
+![Copilot offers Show details and Save skill for append-data-pq.](images/review-append-skill.png)
 
-Choose **one** of these options if your account has access to [custom skills in Excel](https://support.microsoft.com/en-us/excel/copilot/copilot-in-excel-skills).
+I used this follow-up before saving.
 
-**Use the sample.** Review [the instructions](append-data-pq/SKILL.md), then open the Copilot pane in Excel. Choose **… > Manage plugins > Custom skills**. Create the OneDrive folder if prompted and open the skills folder. Copy the entire **append-data-pq** folder into it. Keep **SKILL.md** directly inside that folder. If a skill with that name already exists, keep your original and give the new one a unique name in both the folder and the file’s `name` field. Refresh the Custom skills list.
+> Please revise append-data-pq before I save it. If I ask for a source column, add the name of each Excel table to its rows before appending. Let me name the column. Otherwise leave the columns alone.
 
-**Make your own.** If you have **@skill-builder**, select it from the **@** menu. You can start with this prompt. Review the instructions before saving.
+Review the new instructions and choose **Save skill**. If you’ve saved your own version, skip the sample installation below.
 
-> @skill-builder Create a skill called append-data-pq. When I name Excel tables, use Power Query to append them by column heading. Keep every row. Put the table names together in one list I can edit. If the headings differ, ask me about them. For a new query, load the result to a new sheet. For an existing query, show me just what to change. Check the row count against the source tables.
+## 3. Run the skill in Stores.xlsx
 
-## Use the skill
+Open **Stores.xlsx** in Excel for the web. If the skill doesn’t show up when you type **@**, open **… > Manage plugins > Custom skills**, choose **Refresh** and make sure the switch beside **append-data-pq** is on.
 
-Open a copy of **Start.xlsx** in Excel for the web. It contains only the three original tables. Type **@** in Copilot, select the skill and finish the request.
+Select the saved skill in a new chat.
 
-> @append-data-pq Append East, West and South. Call the query WeeklySales.
+> @append-data-pq Append Portland, Salem, Eugene, Bend and Medford. Call the query StoreSales. Add a Store column with the name of the table each row came from.
 
-Review the preview and choose **Load data** if offered. Check for a query called **WeeklySales** and nine loaded rows. Try the $50 correction above. If Copilot only gives you code, the code still needs to be loaded as a query. **Refresh.xlsx** has a working example.
+Check the preview, then choose **Load data**. Look for three rows per store. Filter to week one and compare the sales with West in the first workbook.
 
-To ask about an existing report, open a fresh copy of **Refresh.xlsx**. Try this request.
+![Power Query preview with three weeks of sales for each of five stores.](images/store-sales-preview.png)
 
-> @append-data-pq Show me what to change in WeeklySales to include North along with East, West and South. Keep all the other steps.
+| Store | Week 1 sales |
+| --- | ---: |
+| Portland | $600 |
+| Salem | $400 |
+| Eugene | $500 |
+| Bend | $350 |
+| Medford | $250 |
+| **West** | **$2,100** |
 
-If Copilot needs the current query, paste the code from **Advanced Editor**. Compare the suggestion with [the one-line change](#add-north-to-the-query) before applying it. Editing a saved skill leaves existing queries in place. Once you’ve changed the query, future sales updates just need a refresh.
+Weeks two and three should total $2,200 and $2,400. For a final refresh check, change **Bend!B2** from 350 to 375, then refresh **StoreSales**. The week one total increases to $2,125. Each workbook reads its own tables, so the regional workbook stays as it was.
 
+## Use the sample skill
+
+If you prefer to start with a file, [review the sample instructions](append-data-pq/SKILL.md). This example follows the same workflow as the skill built in the walkthrough. The wording Skill Builder generates can vary.
+
+1. In Copilot in Excel, open **… > Manage plugins > Custom skills**.
+2. Create the skills folder if prompted, then follow the **skills folder** link to OneDrive.
+3. Copy the **append-data-pq** folder from the download into the skills folder. Keep **SKILL.md** directly inside it. If the name is taken, keep your existing skill and use a unique name in both the copied folder and its `name` field.
+4. Refresh the list, check the switch next to your skill and return to **Stores.xlsx**. [Microsoft’s guide to custom skills](https://support.microsoft.com/en-us/excel/copilot/copilot-in-excel-skills) covers setup and availability.
+
+## Run the example queries in Excel
+
+Use fresh copies of the workbooks. These are reference queries, so Copilot may give its steps different names.
+
+1. In Excel for Windows, open the workbook. Choose **Data > Get Data > From Other Sources > Blank Query**.
+2. In Power Query Editor, choose **Home > Advanced Editor**. Replace the starter text with the contents of [WeeklySales.pq](WeeklySales.pq) for **Start.xlsx** or [StoreSales.pq](StoreSales.pq) for **Stores.xlsx**. You can open the .pq files in a text editor.
+3. Choose **Done**. In Query Settings, name the query **WeeklySales** or **StoreSales**, respectively. Choose **Home > Close & Load**.
+4. Check the rows and try the correction in the appropriate workbook. To start over, extract fresh copies from the ZIP.
